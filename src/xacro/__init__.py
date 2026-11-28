@@ -512,7 +512,7 @@ def import_xml_namespaces(parent, attributes):
 
 def process_include(elt, macros, symbols, func):
     included = []
-    filename_spec, namespace_spec, optional = check_attrs(elt, ['filename'], ['ns', 'optional'])
+    filename_spec, namespace_spec, optional, _ = check_attrs(elt, ['filename'], ['ns', 'optional', 'hiddenInUI'])
     if namespace_spec:
         try:
             namespace_spec = eval_text(namespace_spec, symbols)
