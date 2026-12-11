@@ -646,8 +646,8 @@ def grab_property(elt, table):
     assert(elt.tagName == 'xacro:property')
     remove_previous_comments(elt)
 
-    name, value, default, remove, scope, lazy_eval = \
-        check_attrs(elt, ['name'], ['value', 'default', 'remove', 'scope', 'lazy_eval'])
+    name, value, default, remove, scope, lazy_eval, _ = \
+        check_attrs(elt, ['name'], ['value', 'default', 'remove', 'scope', 'lazy_eval', 'hiddenInUi'])
     name = eval_text(name, table)  # Allow name to be evaluated from expression
     if not is_valid_name(name):
         raise XacroException('Property names must be valid python identifiers: ' + name)
